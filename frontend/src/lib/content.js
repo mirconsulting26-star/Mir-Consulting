@@ -64,6 +64,41 @@ export const SERVICES = [
         industries: ["Retail", "Hospitality", "Supply Chain", "Technology"],
     },
     {
+        slug: "crm-consulting",
+        title: "CRM & Customer Operations",
+        tagline: "Stronger relationships. Smarter operations.",
+        summary:
+            "Improve customer relationships, streamline sales operations and turn customer data into clearer business decisions with practical CRM strategy and implementation.",
+        problems: [
+            "Customer information scattered across systems",
+            "Manual follow-ups and inconsistent sales processes",
+            "Limited visibility into pipeline and customer retention",
+        ],
+        outcomes: [
+            "Centralized customer and opportunity records",
+            "Structured sales workflows and timely follow-ups",
+            "Clearer insight into pipeline and customer needs",
+        ],
+        offerings: [
+            "CRM strategy and platform selection",
+            "CRM implementation and configuration",
+            "Lead, sales pipeline and customer-service workflows",
+            "CRM automation and business application integrations",
+            "Customer data migration and analytics",
+            "Training, optimization and bespoke CRM development",
+        ],
+        industries: [
+            "SMEs",
+            "Retail",
+            "D2C Brands",
+            "Marketplace Sellers",
+            "Hospitality",
+            "Logistics",
+            "Manufacturing",
+            "Technology",
+        ],
+    },
+    {
         slug: "it-consulting",
         title: "IT Consulting",
         tagline: "Modern systems. Resilient backbones.",
@@ -415,6 +450,7 @@ export const CAPABILITIES = [
     "Business Strategy",
     "Operational Optimization",
     "Power BI & Analytics",
+    "CRM & Customer Operations",
     "Marketing & Brand Growth",
     "E-commerce & Online Sales",
     "Process Automation",
@@ -442,6 +478,8 @@ export const SERVICE_HERO_IMAGES = {
         "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80&w=1600",
     "analytics-bi":
         "https://images.pexels.com/photos/8640331/pexels-photo-8640331.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "crm-consulting":
+        "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=1600",
     "it-consulting":
         "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=1600",
     "process-automation":
@@ -493,3 +531,18 @@ export const PAGE_HERO_IMAGES = {
 // Selector options for admin content tagging (Phase D)
 export const SERVICE_OPTIONS = SERVICES.map((s) => ({ slug: s.slug, title: s.title }));
 export const INDUSTRY_OPTIONS = INDUSTRIES.map((i) => ({ slug: i.slug, title: i.title }));
+
+export function getServicePresentation(service, t) {
+    if (service.slug !== "crm-consulting") return service;
+
+    return {
+        ...service,
+        title: t("crm.title"),
+        tagline: t("crm.tagline"),
+        summary: t("crm.summary"),
+        problems: t("crm.problems", { returnObjects: true }),
+        outcomes: t("crm.outcomes", { returnObjects: true }),
+        offerings: t("crm.offerings", { returnObjects: true }),
+        industries: t("crm.industries", { returnObjects: true }),
+    };
+}

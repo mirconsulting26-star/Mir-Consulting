@@ -1,52 +1,56 @@
-# 10 · Deployment checklist
+# 10 · Deployment Checklist
 
-> Always update [11-changelog.md](./11-changelog.md) with a new entry when you deploy.
+The current Render topology uses the existing API at
+`https://mir-consulting-back.onrender.com` and the frontend Static Site described
+by [`render.yaml`](../render.yaml). The Blueprint intentionally does not create
+a second backend. See [`RENDER_DEPLOY.md`](../RENDER_DEPLOY.md) for the hosting
+steps and [`03-environment.md`](./03-environment.md) for variable sources.
 
-## Pre-flight
+## Pre-deploy
 
-1. **Public domain decided** (currently `https://www.mirconsulting.publicvm.com`).
-2. **DNS** points to your hosting provider (Emergent / Vercel / Railway / etc.). For Emergent, use the "Deploy" button — the platform handles the certs.
-3. **Backend env**:
-   - `PUBLIC_BASE_URL=https://www.mirconsulting.publicvm.com`
-   - `STRIPE_API_KEY` swapped from `sk_test_emergent` to your live restricted key.
-   - `JWT_SECRET` regenerated (32+ bytes).
-   - `ADMIN_INITIAL_PASSWORD` only needed on the very first deploy — remove or rotate after first login.
-   - `SMTP_*` set for the production mailbox.
-   - `GITHUB_TOKEN` rotated and limited to read+write on the media repo only.
-   - `EMERGENT_LLM_KEY` set with a healthy balance.
-4. **Frontend env**:
-   - `REACT_APP_BACKEND_URL=https://mir-consulting-back.onrender.com` ← backend API; keep separate from the website.
-   - `REACT_APP_SITE_URL=https://www.mirconsulting.publicvm.com` ← drives canonical/hreflang. **Always set this.**
-5. **Sitemap / robots**:
-   - Keep `/app/frontend/public/sitemap.xml` and `robots.txt` on the canonical public domain only; do not list the Render frontend fallback.
-   - `robots.txt` already disallows `/admin*` — verify.
-6. **Stripe webhook**: if enabled, use the backend service URL (currently `https://mir-consulting-back.onrender.com`) for its webhook endpoint, not the public frontend domain.
+- Confirm the intended public origin is `https://www.mirconsulting.publicvm.com`.
+  If changing domains, update frontend `REACT_APP_SITE_URL`, backend
+  `PUBLIC_BASE_URL`, backend `CORS_ORIGINS`, `robots.txt`, and sitemap origins.
+- Confirm the existing API is healthy at `/api/health`, serves its public
+  content endpoints, and allows the website origin through CORS.
+- In Render's backend Environment, confirm `MONGO_URL`, `DB_NAME`,
+  `ADMIN_PASSWORD`, `ADMIN_TOKEN`, `COMPANY_EMAIL`, `CORS_ORIGINS`, and
+  `PUBLIC_BASE_URL` are set. Configure SMTP variables if contact and invoice
+  email delivery is required.
+- Optional: configure a GitHub token/repository for CMS media uploads and an
+  LLM provider key for CMS auto-translation.
+- `yarn build` generates the production sitemap from the live API. Keep the
+  API awake and reachable during the frontend build; a failed fetch should
+  fail the build rather than publish an incomplete sitemap.
+- The current public API has published posts and team data. Publish case
+  studies or videos in the CMS if those pages should contain entries at launch.
 
 ## Deploy
 
-If using Emergent:
-1. Click **Deploy** in the chat.
-2. Verify by visiting the production URL.
-3. Re-run the testing-agent against the production URL by passing the new `REACT_APP_BACKEND_URL` in your test description.
+1. Push the reviewed changes to the Git branch connected to the Render Static
+   Site.
+2. Deploy the frontend from Render. Do not provision another backend service
+   unless intentionally replacing the existing API and migrating its data.
+3. Keep secrets in Render's Environment settings; never put them in the repo
+   or chat.
 
-## Post-deploy smoke
+## Post-deploy smoke checks
 
-```bash
-WEB=https://www.mirconsulting.publicvm.com
-API=https://mir-consulting-back.onrender.com
-curl -s "$API/api/health" | python3 -m json.tool                   # backend health
-curl -s "$WEB/sitemap.xml" | head                                  # SEO
-curl -s "$WEB/robots.txt" | head                                   # SEO
-curl -s -X POST "$API/api/admin/login" -H "Content-Type: application/json" \
-   -d '{"password":"<new prod password>"}' | python3 -m json.tool  # admin auth
-```
-
-Also:
-- Submit a fake contact form → check the lead lands in the admin tab AND that you got the SMTP notification.
-- Create a $1 test invoice, send it to your own email, click "Pay online" with a Stripe test card.
-- Open `/admin/reset/<expired>` — should show "link is invalid or expired."
+- Open the public homepage, `/services/crm-consulting`, and the contact page;
+  verify the CRM service is visible and language switching works.
+- Check `/sitemap.xml` returns XML and contains
+  `https://www.mirconsulting.publicvm.com/services/crm-consulting`.
+- Check `/robots.txt` points to the canonical sitemap and keeps admin routes
+  disallowed.
+- Log in to `/admin` and confirm published content loads.
+- Submit a contact form using an authorized test address and confirm the lead
+  is stored and the notification email arrives.
+- If invoices will be used, configure payment instructions in Admin → Site
+  Settings and test invoice email/PDF delivery. The current workflow uses
+  manual payment confirmation; Stripe Checkout is not implemented.
 
 ## Rollback
 
-Use the Emergent **Rollback** feature — it restores both code and env safely.
-Do NOT `git reset` manually inside the pod (it can desync the platform).
+Use the Render dashboard's deploy history to roll back the frontend. The backend
+and database are separate services; do not roll them back as part of a frontend
+rollback unless the change specifically requires it.

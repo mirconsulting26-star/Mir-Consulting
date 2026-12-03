@@ -2,6 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
+import { useTranslation } from "react-i18next";
 import { Mail, MapPin, Phone, ArrowRight, Loader2 } from "lucide-react";
 import { Section } from "@/components/sections/Section";
 import HeroImageLayer from "@/components/sections/HeroImageLayer";
@@ -33,18 +34,8 @@ const INDUSTRIES = [
     "Other",
 ];
 
-const SERVICES = [
-    "Business Consulting",
-    "Analytics & Business Intelligence",
-    "IT Consulting",
-    "Process Automation",
-    "Marketing & Brand Growth",
-    "E-commerce & Online Sales",
-    "Digital Transformation",
-    "Not sure yet",
-];
-
 export default function Contact() {
+    const { t } = useTranslation();
     const [searchParams] = useSearchParams();
     const consultant = searchParams.get("consultant");
     const [loading, setLoading] = React.useState(false);
@@ -57,6 +48,17 @@ export default function Contact() {
         service_interest: "",
         message: "",
     });
+    const services = [
+        "Business Consulting",
+        "Analytics & Business Intelligence",
+        t("crm.title"),
+        "IT Consulting",
+        "Process Automation",
+        "Marketing & Brand Growth",
+        "E-commerce & Online Sales",
+        "Digital Transformation",
+        "Not sure yet",
+    ];
 
     const update = (k, v) => setForm((p) => ({ ...p, [k]: v }));
 
@@ -269,7 +271,7 @@ export default function Contact() {
                                         <SelectValue placeholder="Select a service" />
                                     </SelectTrigger>
                                     <SelectContent className="bg-white border-mir-border rounded-none">
-                                        {SERVICES.map((i) => (
+                                        {services.map((i) => (
                                             <SelectItem
                                                 key={i}
                                                 value={i}

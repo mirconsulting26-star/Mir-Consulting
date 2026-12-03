@@ -3,11 +3,13 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Sparkles } from "lucide-react";
 import { Section, SectionHeader } from "@/components/sections/Section";
-import { SERVICES } from "@/lib/content";
+import { getServicePresentation, SERVICES } from "@/lib/content";
 import { trackEvent } from "@/lib/analytics";
+import { useTranslation } from "react-i18next";
 import {
     LineChart,
     BarChart3,
+    Users,
     Cpu,
     Workflow,
     Megaphone,
@@ -18,6 +20,7 @@ import {
 const ICONS = {
     "business-consulting": LineChart,
     "analytics-bi": BarChart3,
+    "crm-consulting": Users,
     "it-consulting": Cpu,
     "process-automation": Workflow,
     "marketing-brand-growth": Megaphone,
@@ -25,15 +28,18 @@ const ICONS = {
     "digital-transformation": Wand2,
 };
 
-function StandardCard({ s, i }) {
+function StandardCard({ s, i, centerOnLastRow = false }) {
+    const { t } = useTranslation();
     const Icon = ICONS[s.slug] || LineChart;
+    const exploreLabel =
+        s.slug === "crm-consulting" ? t("crm.ui.explorePractice") : "Explore practice";
     return (
         <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.5, delay: (i % 3) * 0.07 }}
-            className="group relative bg-white border border-mir-border hover:border-mir-blue/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-22px_rgba(15,91,211,0.35)]"
+            className={`group relative bg-white border border-mir-border hover:border-mir-blue/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-22px_rgba(15,91,211,0.35)] ${centerOnLastRow ? "md:col-start-2 lg:col-start-2" : ""}`}
             data-testid={`service-card-${s.slug}`}
         >
             {/* Top accent line that grows on hover */}
@@ -68,7 +74,7 @@ function StandardCard({ s, i }) {
                     data-testid={`service-card-link-${s.slug}`}
                     onClick={() => trackEvent("service_card_click", { slug: s.slug, position: i + 1 })}
                 >
-                    Explore practice
+                    {exploreLabel}
                     <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </Link>
             </div>
@@ -151,10 +157,12 @@ function SpotlightCard({ s, i }) {
 }
 
 export default function ServicesPreview() {
+    const { t } = useTranslation();
     // Business Consulting (first service) becomes the spotlight at the top —
-    // it's the firm's core identity. The remaining 6 services sit below as a balanced 3×2 grid.
-    const spotlight = SERVICES[0];
-    const standard = SERVICES.slice(1);
+    // it's the firm's core identity. The remaining services use the existing responsive grid.
+    const services = SERVICES.map((service) => getServicePresentation(service, t));
+    const spotlight = services[0];
+    const standard = services.slice(1);
 
     return (
         <Section testId="services-preview-section" className="border-t border-mir-border bg-mir-bg">
@@ -171,7 +179,7 @@ export default function ServicesPreview() {
                                 businesses.
                             </>
                         }
-                        subtitle="Seven integrated practice areas — engineered to translate strategy, technology, marketing and data into measurable operating performance."
+                        subtitle={t("services.eightPractices")}
                         testId="services-preview-header"
                     />
                 </div>
@@ -194,10 +202,15 @@ export default function ServicesPreview() {
                 </div>
             )}
 
-            {/* 3 × 2 grid of remaining practice cards */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+            {/* Responsive grid of remaining practice cards */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
                 {standard.map((s, i) => (
-                    <StandardCard key={s.slug} s={s} i={i + 1} />
+                    <StandardCard
+                        key={s.slug}
+                        s={s}
+                        i={i + 1}
+                        centerOnLastRow={i === standard.length - 1}
+                    />
                 ))}
             </div>
         </Section>

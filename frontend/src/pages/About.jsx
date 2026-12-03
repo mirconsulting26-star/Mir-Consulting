@@ -111,7 +111,7 @@ export default function About() {
                 </div>
 
                 <div className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-6">
-                    <StatBlock value="6" label="Practice areas" testId="about-stat-1" />
+                    <StatBlock value="8" label="Practice areas" testId="about-stat-1" />
                     <StatBlock value="7+" label="Industries served" testId="about-stat-2" />
                     <StatBlock value="100%" label="Senior-led teams" testId="about-stat-3" />
                     <StatBlock value="0" label="Templated decks" testId="about-stat-4" />

@@ -7,9 +7,13 @@ import HeroImageLayer from "@/components/sections/HeroImageLayer";
 import CTASection from "@/components/sections/CTASection";
 import LeadMagnetSection from "@/components/sections/LeadMagnetSection";
 import Seo from "@/lib/Seo";
-import { SERVICES, SERVICE_HERO_IMAGES, PAGE_HERO_IMAGES } from "@/lib/content";
+import { getServicePresentation, SERVICES, SERVICE_HERO_IMAGES, PAGE_HERO_IMAGES } from "@/lib/content";
+import { useTranslation } from "react-i18next";
 
 export default function Services() {
+    const { t } = useTranslation();
+    const services = SERVICES.map((service) => getServicePresentation(service, t));
+
     return (
         <div data-testid="services-page" className="bg-mir-bg">
             <Seo
@@ -20,7 +24,7 @@ export default function Services() {
                     "@context": "https://schema.org",
                     "@type": "ItemList",
                     name: "MIR Consulting Services",
-                    itemListElement: SERVICES.map((s, i) => ({
+                    itemListElement: services.map((s, i) => ({
                         "@type": "ListItem",
                         position: i + 1,
                         item: {
@@ -28,8 +32,8 @@ export default function Services() {
                             name: s.title,
                             description: s.summary,
                             url: typeof window !== "undefined"
-                                ? `${window.location.origin}/services#${s.slug}`
-                                : `/services#${s.slug}`,
+                                ? `${window.location.origin}/services/${s.slug}`
+                                : `/services/${s.slug}`,
                             provider: { "@type": "Organization", name: "MIR Consulting" },
                             areaServed: "Worldwide",
                         },
@@ -45,7 +49,7 @@ export default function Services() {
                         Services
                     </div>
                     <h1 className="font-heading text-4xl sm:text-6xl lg:text-7xl font-light tracking-tighter leading-[1.05] max-w-5xl text-mir-text">
-                        Seven integrated practices.
+                        {t("services.eightPracticesHeading")}
                         <br />
                         <span className="text-mir-blue">One operating partner.</span>
                     </h1>
@@ -68,111 +72,115 @@ export default function Services() {
 
             <Section testId="services-list" className="border-t border-mir-border !py-12 bg-mir-bg">
                 <div className="space-y-px">
-                    {SERVICES.map((s, i) => (
-                        <motion.div
-                            key={s.slug}
-                            initial={{ opacity: 0, y: 16 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true, margin: "-80px" }}
-                            transition={{ duration: 0.5 }}
-                            data-testid={`service-detail-${s.slug}`}
-                            className="grid grid-cols-1 lg:grid-cols-12 border border-mir-border bg-white"
-                        >
-                            {/* Image panel — mirrors the Industries list visual */}
-                            <div className="lg:col-span-5 relative min-h-[320px] overflow-hidden border-b lg:border-b-0 lg:border-r border-mir-border bg-mir-midnight">
-                                <div
-                                    className="absolute inset-0 bg-cover bg-center opacity-70"
-                                    style={{ backgroundImage: `url(${SERVICE_HERO_IMAGES[s.slug]})` }}
-                                />
-                                <div className="absolute inset-0 bg-gradient-to-tr from-mir-midnight via-mir-midnight/70 to-transparent" />
-                                <div className="relative h-full p-8 md:p-12 flex flex-col justify-end">
-                                    <div className="font-heading text-mir-blueSoft text-sm tracking-widest mb-4">
-                                        Practice /0{i + 1}
-                                    </div>
-                                    <Link
-                                        to={`/services/${s.slug}`}
-                                        data-testid={`service-link-${s.slug}`}
-                                    >
-                                        <h2 className="font-heading text-3xl md:text-4xl font-light tracking-tight text-white hover:text-mir-blueSoft transition-colors">
-                                            {s.title}
-                                        </h2>
-                                    </Link>
-                                    <p className="mt-3 text-mir-blueSoft text-sm tracking-wide">
-                                        {s.tagline}
-                                    </p>
-                                    <p className="mt-4 text-white/80 text-sm max-w-md leading-relaxed">
-                                        {s.summary}
-                                    </p>
-                                    <Link
-                                        to={`/services/${s.slug}`}
-                                        data-testid={`service-view-${s.slug}`}
-                                        className="mt-6 group inline-flex items-center gap-2 text-sm text-mir-blueSoft font-medium"
-                                    >
-                                        View full practice
-                                        <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                                    </Link>
-                                </div>
-                            </div>
-                            {/* Details */}
-                            <div className="lg:col-span-7 p-8 md:p-12 grid grid-cols-1 md:grid-cols-3 gap-10">
-                                <div>
-                                    <div className="text-[11px] uppercase tracking-[0.25em] text-mir-muted mb-5">
-                                        Problems we solve
-                                    </div>
-                                    <ul className="space-y-3">
-                                        {s.problems.map((p) => (
-                                            <li
-                                                key={p}
-                                                className="flex items-start gap-3 text-sm text-mir-textSoft"
-                                            >
-                                                <span className="w-1.5 h-1.5 rounded-full bg-mir-blue mt-2 shrink-0" />
-                                                {p}
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </div>
-                                <div>
-                                    <div className="text-[11px] uppercase tracking-[0.25em] text-mir-muted mb-5">
-                                        Offerings
-                                    </div>
-                                    <div className="flex flex-wrap gap-2">
-                                        {s.offerings.map((o) => (
-                                            <span
-                                                key={o}
-                                                className="text-xs text-mir-textSoft border border-mir-border bg-mir-surface px-3 py-1.5"
-                                            >
-                                                {o}
-                                            </span>
-                                        ))}
+                    {services.map((s, i) => {
+                        const crmLabel = (key, fallback) =>
+                            s.slug === "crm-consulting" ? t(`crm.ui.${key}`) : fallback;
+                        return (
+                            <motion.div
+                                key={s.slug}
+                                initial={{ opacity: 0, y: 16 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true, margin: "-80px" }}
+                                transition={{ duration: 0.5 }}
+                                data-testid={`service-detail-${s.slug}`}
+                                className="grid grid-cols-1 lg:grid-cols-12 border border-mir-border bg-white"
+                            >
+                                {/* Image panel — mirrors the Industries list visual */}
+                                <div className="lg:col-span-5 relative min-h-[320px] overflow-hidden border-b lg:border-b-0 lg:border-r border-mir-border bg-mir-midnight">
+                                    <div
+                                        className="absolute inset-0 bg-cover bg-center opacity-70"
+                                        style={{ backgroundImage: `url(${SERVICE_HERO_IMAGES[s.slug]})` }}
+                                    />
+                                    <div className="absolute inset-0 bg-gradient-to-tr from-mir-midnight via-mir-midnight/70 to-transparent" />
+                                    <div className="relative h-full p-8 md:p-12 flex flex-col justify-end">
+                                        <div className="font-heading text-mir-blueSoft text-sm tracking-widest mb-4">
+                                            {crmLabel("practice", "Practice")} /0{i + 1}
+                                        </div>
+                                        <Link
+                                            to={`/services/${s.slug}`}
+                                            data-testid={`service-link-${s.slug}`}
+                                        >
+                                            <h2 className="font-heading text-3xl md:text-4xl font-light tracking-tight text-white hover:text-mir-blueSoft transition-colors">
+                                                {s.title}
+                                            </h2>
+                                        </Link>
+                                        <p className="mt-3 text-mir-blueSoft text-sm tracking-wide">
+                                            {s.tagline}
+                                        </p>
+                                        <p className="mt-4 text-white/80 text-sm max-w-md leading-relaxed">
+                                            {s.summary}
+                                        </p>
+                                        <Link
+                                            to={`/services/${s.slug}`}
+                                            data-testid={`service-view-${s.slug}`}
+                                            className="mt-6 group inline-flex items-center gap-2 text-sm text-mir-blueSoft font-medium"
+                                        >
+                                            {crmLabel("viewPractice", "View full practice")}
+                                            <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                                        </Link>
                                     </div>
                                 </div>
-                                <div>
-                                    <div className="text-[11px] uppercase tracking-[0.25em] text-mir-muted mb-5">
-                                        Outcomes
+                                {/* Details */}
+                                <div className="lg:col-span-7 p-8 md:p-12 grid grid-cols-1 md:grid-cols-3 gap-10">
+                                    <div>
+                                        <div className="text-[11px] uppercase tracking-[0.25em] text-mir-muted mb-5">
+                                            {crmLabel("problems", "Problems we solve")}
+                                        </div>
+                                        <ul className="space-y-3">
+                                            {s.problems.map((p) => (
+                                                <li
+                                                    key={p}
+                                                    className="flex items-start gap-3 text-sm text-mir-textSoft"
+                                                >
+                                                    <span className="w-1.5 h-1.5 rounded-full bg-mir-blue mt-2 shrink-0" />
+                                                    {p}
+                                                </li>
+                                            ))}
+                                        </ul>
                                     </div>
-                                    <ul className="space-y-4">
-                                        {s.outcomes.map((o) => (
-                                            <li
-                                                key={o}
-                                                className="flex items-start gap-3 text-sm text-mir-text"
-                                            >
-                                                <Check className="w-4 h-4 text-mir-blue mt-0.5 shrink-0" />
-                                                {o}
-                                            </li>
-                                        ))}
-                                    </ul>
-                                    <Link
-                                        to="/contact"
-                                        data-testid={`service-cta-${s.slug}`}
-                                        className="mt-8 group inline-flex items-center gap-2 text-sm text-mir-blue font-medium"
-                                    >
-                                        Discuss this practice
-                                        <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                                    </Link>
+                                    <div>
+                                        <div className="text-[11px] uppercase tracking-[0.25em] text-mir-muted mb-5">
+                                            {crmLabel("offerings", "Offerings")}
+                                        </div>
+                                        <div className="flex flex-wrap gap-2">
+                                            {s.offerings.map((o) => (
+                                                <span
+                                                    key={o}
+                                                    className="text-xs text-mir-textSoft border border-mir-border bg-mir-surface px-3 py-1.5"
+                                                >
+                                                    {o}
+                                                </span>
+                                            ))}
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div className="text-[11px] uppercase tracking-[0.25em] text-mir-muted mb-5">
+                                            {crmLabel("outcomes", "Outcomes")}
+                                        </div>
+                                        <ul className="space-y-4">
+                                            {s.outcomes.map((o) => (
+                                                <li
+                                                    key={o}
+                                                    className="flex items-start gap-3 text-sm text-mir-text"
+                                                >
+                                                    <Check className="w-4 h-4 text-mir-blue mt-0.5 shrink-0" />
+                                                    {o}
+                                                </li>
+                                            ))}
+                                        </ul>
+                                        <Link
+                                            to="/contact"
+                                            data-testid={`service-cta-${s.slug}`}
+                                            className="mt-8 group inline-flex items-center gap-2 text-sm text-mir-blue font-medium"
+                                        >
+                                            {crmLabel("discuss", "Discuss this practice")}
+                                            <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                                        </Link>
+                                    </div>
                                 </div>
-                            </div>
-                        </motion.div>
-                    ))}
+                            </motion.div>
+                        );
+                    })}
                 </div>
             </Section>
 

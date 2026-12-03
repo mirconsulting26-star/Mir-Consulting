@@ -25,5 +25,59 @@
   "footer": {
     "tagline": "Strategy · Technology · Intelligence",
     "rights": "All rights reserved."
+  },
+  "services": {
+    "eightPracticesHeading": "Eight integrated practices.",
+    "eightPractices": "Eight integrated practice areas — engineered to translate strategy, technology, marketing and data into measurable operating performance."
+  },
+  "crm": {
+    "title": "CRM & Customer Operations",
+    "tagline": "Stronger relationships. Smarter operations.",
+    "summary": "Improve customer relationships, streamline sales operations and turn customer data into clearer business decisions with practical CRM strategy and implementation.",
+    "problems": [
+      "Customer information scattered across systems",
+      "Manual follow-ups and inconsistent sales processes",
+      "Limited visibility into pipeline and customer retention"
+    ],
+    "outcomes": [
+      "Centralized customer and opportunity records",
+      "Structured sales workflows and timely follow-ups",
+      "Clearer insight into pipeline and customer needs"
+    ],
+    "offerings": [
+      "CRM strategy and platform selection",
+      "CRM implementation and configuration",
+      "Lead, sales pipeline and customer-service workflows",
+      "CRM automation and business application integrations",
+      "Customer data migration and analytics",
+      "Training, optimization and bespoke CRM development"
+    ],
+    "industries": [
+      "SMEs & Growing Businesses",
+      "Retail & E-commerce",
+      "D2C Brands & Online Retail",
+      "Marketplace Sellers",
+      "Hospitality & Hotels",
+      "Logistics & Supply Chain",
+      "Manufacturing",
+      "IT & Technology Firms"
+    ],
+    "seoTitle": "CRM Consulting & Implementation for SMEs",
+    "seoDescription": "CRM consulting, implementation, automation and customer analytics to help businesses improve customer relationships and organize sales operations.",
+    "ui": {
+      "practice": "Practice",
+      "viewPractice": "View full practice",
+      "explorePractice": "Explore practice",
+      "allServices": "All services",
+      "service": "Service",
+      "problems": "Problems we solve",
+      "offerings": "Offerings",
+      "outcomes": "Outcomes",
+      "discuss": "Discuss this practice",
+      "relatedWork": "Related work",
+      "practitioners": "Practitioners in this practice",
+      "ctaTitle": "Talk to us about CRM & Customer Operations.",
+      "ctaSubtitle": "A short, senior-led conversation to map CRM consulting, implementation and customer operations to your business."
+    }
   }
 }

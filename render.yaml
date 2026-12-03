@@ -1,53 +1,8 @@
-# Render.com one-click deploy blueprint for MIR Consulting.
-# Usage: log in to https://dashboard.render.com → "Blueprints" → connect this repo.
-# Render will create both services automatically; you'll just need to fill in
-# the environment variable values (or wire them to a Render env-group).
+# Render Blueprint for the frontend only.
+# The API already runs separately at mir-consulting-back.onrender.com.
+# Keeping it out of this Blueprint avoids provisioning a duplicate backend.
 
 services:
-  # ----- Backend (FastAPI on Python) -----
-  - type: web
-    name: mir-consulting-api
-    runtime: python
-    plan: starter
-    rootDir: backend
-    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
-    startCommand: uvicorn server:app --host 0.0.0.0 --port $PORT
-    healthCheckPath: /api/health
-    envVars:
-      - key: PYTHON_VERSION
-        value: 3.11.9
-      - key: MONGO_URL
-        sync: false                # set to your MongoDB connection string
-      - key: DB_NAME
-        value: mir_consulting
-      - key: CORS_ORIGINS
-        value: https://www.mirconsulting.publicvm.com,https://mir-consulting-front.onrender.com
-      - key: ADMIN_PASSWORD
-        generateValue: true        # bootstrap-only; live password is hashed in DB
-      - key: ADMIN_TOKEN
-        generateValue: true
-      - key: COMPANY_EMAIL
-        sync: false
-      - key: SMTP_HOST
-        value: smtp.gmail.com
-      - key: SMTP_PORT
-        value: "587"
-      - key: SMTP_USER
-        sync: false
-      - key: SMTP_APP_PASSWORD
-        sync: false                # Google App Password
-      - key: PUBLIC_BASE_URL
-        value: https://www.mirconsulting.publicvm.com
-      - key: GITHUB_TOKEN
-        sync: false                # PAT with Contents: Read+Write
-      - key: GITHUB_REPO
-        sync: false                # owner/repo
-      - key: GITHUB_BRANCH
-        value: main
-      - key: EMERGENT_LLM_KEY
-        sync: false                # OR set OPENAI_API_KEY / GEMINI_API_KEY / ANTHROPIC_API_KEY
-
-  # ----- Frontend (React static site) -----
   - type: web
     name: mir-consulting-web
     runtime: static

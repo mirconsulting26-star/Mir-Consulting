@@ -1,30 +1,32 @@
 # Deploying MIR Consulting to Render
 
-This repo is preconfigured for Render. You have **two** services to create:
-
-1. **Backend** — Web Service (Python / FastAPI)
-2. **Frontend** — Static Site (React build)
-
-You can either use the included `render.yaml` blueprint (recommended — creates both at once), or create the two services manually. Both routes are documented below.
+The existing API is hosted at `https://mir-consulting-back.onrender.com`.
+The included `render.yaml` deploys the frontend only, avoiding a duplicate
+backend. The backend remains independently managed.
 
 ---
 
-## Option A — One-click via Blueprint (recommended)
+## Deploy the frontend via Blueprint
 
 1. Push this repo to GitHub.
 2. Render Dashboard → **New → Blueprint** → connect your repo.
-3. Render detects `/render.yaml` and proposes both services.
-4. Fill in the `sync: false` env vars (see the **Environment variables** section below).
-5. Click **Apply** — both services build and deploy.
-6. The frontend API origin is `https://mir-consulting-back.onrender.com`; set it as `REACT_APP_BACKEND_URL` if you create the services manually.
+3. Render detects `/render.yaml` and proposes the frontend Static Site only.
+4. Confirm `REACT_APP_BACKEND_URL` is `https://mir-consulting-back.onrender.com`
+   and `REACT_APP_SITE_URL` is the canonical website origin.
+5. Click **Apply**. The build fetches published content from the existing API
+   to generate the sitemap, so that API must be reachable during the build.
 
-That's it. Skip to **Post-deploy checklist** at the bottom.
+Do not provision another API from this repository unless you intend to replace
+the current backend and have planned the database and service migration.
 
 ---
 
-## Option B — Manual setup (two separate services)
+## Optional: create a replacement backend
 
-### B.1 — Backend (Web Service)
+Only use this section when replacing the existing backend. Creating a second
+backend without migrating traffic and data will not publish the current site.
+
+### Backend (Web Service)
 
 | Field | Value |
 |---|---|
@@ -41,11 +43,11 @@ That's it. Skip to **Post-deploy checklist** at the bottom.
 Set **Python version** by adding an env var:
 - `PYTHON_VERSION` = `3.11.9`
 
-Then add the **Environment variables** below.
+Then configure the backend environment variables below.
 
 ---
 
-### B.2 — Frontend (Static Site)
+### Frontend (Static Site)
 
 | Field | Value |
 |---|---|
@@ -89,7 +91,7 @@ Then add the frontend env vars below.
 | `GITHUB_TOKEN` | ⛔ optional | PAT with `Contents: Read & Write` scope on the media repo. Only needed if you want to upload logos/team photos/case-study covers through the admin UI. |
 | `GITHUB_REPO` | ⛔ optional | `owner/repo` for the media repo (e.g. `your-username/mir-media`) |
 | `GITHUB_BRANCH` | ⛔ optional | `main` |
-| `EMERGENT_LLM_KEY` *or* `OPENAI_API_KEY` *or* `GEMINI_API_KEY` *or* `ANTHROPIC_API_KEY` | ⛔ optional | Only needed if you want the CMS auto-translate (EN ↔ DE ↔ ES) feature. Plain `OPENAI_API_KEY` works out of the box. |
+| `GEMINI_API_KEY`, `OPENAI_API_KEY`, or `ANTHROPIC_API_KEY` | ⛔ optional | Only needed for CMS auto-translation (EN ↔ DE ↔ ES). |
 | `PYTHON_VERSION` | ✅ | `3.11.9` |
 
 ### Frontend env vars (set on the **Static Site**)
@@ -101,7 +103,10 @@ Then add the frontend env vars below.
 | `NODE_VERSION` | ✅ | `20.18.0` |
 | `ENABLE_HEALTH_CHECK` | ⛔ optional | `false` |
 
-> ⚠️ CRA bakes environment variables at build time. Keep `REACT_APP_BACKEND_URL` set to the backend address above; changing the public domain only requires updating `REACT_APP_SITE_URL` and the static sitemap/robots URLs. Redeploy the frontend after changing either setting.
+> CRA bakes environment variables at build time. Keep `REACT_APP_BACKEND_URL`
+> pointed at the API serving production data; changing the public domain also
+> requires updating `REACT_APP_SITE_URL`, backend `PUBLIC_BASE_URL`, and CORS.
+> Redeploy the frontend after changing either frontend setting.
 
 ---
 
@@ -129,7 +134,7 @@ Render does not host MongoDB. Easiest production option:
 
 ## Post-deploy checklist
 
-After both services are green:
+After the frontend deploy is green and the existing API remains healthy:
 
 - [ ] Open `https://<backend>.onrender.com/api/health` → expect `{"status":"ok"}`.
 - [ ] Open the frontend URL → homepage loads, footer shows the company logo placeholder (`M`).

@@ -25,5 +25,59 @@
   "footer": {
     "tagline": "Estrategia · Tecnología · Inteligencia",
     "rights": "Todos los derechos reservados."
+  },
+  "services": {
+    "eightPracticesHeading": "Ocho áreas de práctica integradas.",
+    "eightPractices": "Ocho áreas de práctica integradas para convertir estrategia, tecnología, marketing y datos en resultados operativos medibles."
+  },
+  "crm": {
+    "title": "CRM y Operaciones de Clientes",
+    "tagline": "Mejores relaciones. Operaciones más ágiles.",
+    "summary": "Mejoramos las relaciones con clientes, optimizamos las operaciones comerciales y convertimos los datos de clientes en decisiones más claras mediante consultoría e implementación práctica de CRM.",
+    "problems": [
+      "Información de clientes dispersa entre distintos sistemas",
+      "Seguimientos manuales y procesos comerciales inconsistentes",
+      "Poca visibilidad del embudo de ventas y la retención de clientes"
+    ],
+    "outcomes": [
+      "Información centralizada de clientes y oportunidades",
+      "Flujos comerciales estructurados y seguimientos oportunos",
+      "Mayor claridad sobre el embudo de ventas y las necesidades del cliente"
+    ],
+    "offerings": [
+      "Estrategia CRM y selección de plataformas",
+      "Implementación y configuración de CRM",
+      "Flujos de gestión de leads, ventas y atención al cliente",
+      "Automatización CRM e integración de aplicaciones empresariales",
+      "Migración y análisis de datos de clientes",
+      "Formación, optimización y desarrollo de CRM a medida"
+    ],
+    "industries": [
+      "Pymes y empresas en crecimiento",
+      "Comercio minorista y comercio electrónico",
+      "Marcas D2C y venta minorista online",
+      "Vendedores en marketplaces",
+      "Hostelería y hoteles",
+      "Logística y cadena de suministro",
+      "Manufactura",
+      "Empresas de TI y tecnología"
+    ],
+    "seoTitle": "Consultoría e Implementación CRM para Pymes",
+    "seoDescription": "Consultoría, implementación, automatización y analítica CRM para mejorar las relaciones con clientes y organizar las operaciones comerciales.",
+    "ui": {
+      "practice": "Área de práctica",
+      "viewPractice": "Ver el servicio completo",
+      "explorePractice": "Explorar el servicio",
+      "allServices": "Todos los servicios",
+      "service": "Servicio",
+      "problems": "Problemas que resolvemos",
+      "offerings": "Servicios",
+      "outcomes": "Resultados",
+      "discuss": "Hablemos de este servicio",
+      "relatedWork": "Proyectos relacionados",
+      "practitioners": "Especialistas en esta práctica",
+      "ctaTitle": "Hablemos de CRM y Operaciones de Clientes.",
+      "ctaSubtitle": "Una conversación breve con un consultor senior para adaptar la estrategia, implementación y operaciones CRM a tu negocio."
+    }
   }
 }

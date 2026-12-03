@@ -71,6 +71,7 @@ export default function Home() {
                                 { "@type": "Offer", itemOffered: { "@type": "Service", name: "Marketing & Brand Growth", description: "SEO, content marketing, paid acquisition, brand positioning, social media, email marketing." } },
                                 { "@type": "Offer", itemOffered: { "@type": "Service", name: "E-commerce & Online Sales", description: "Shopify, WooCommerce, Wix store builds. Amazon, eBay, Etsy seller setup. Multi-channel listing and store operations." } },
                                 { "@type": "Offer", itemOffered: { "@type": "Service", name: "Analytics & Business Intelligence" } },
+                                { "@type": "Offer", itemOffered: { "@type": "Service", name: "CRM & Customer Operations" } },
                                 { "@type": "Offer", itemOffered: { "@type": "Service", name: "Process Automation" } },
                                 { "@type": "Offer", itemOffered: { "@type": "Service", name: "IT Advisory" } },
                                 { "@type": "Offer", itemOffered: { "@type": "Service", name: "Digital Transformation" } },
@@ -147,7 +148,7 @@ export default function Home() {
                             subtitle="MIR Consulting partners with leadership teams to optimize systems, scale intelligently and improve operational efficiency. We bring strategic clarity and a builder's mindset to every engagement."
                         />
                         <div className="mt-10 grid grid-cols-3 gap-6">
-                            <StatBlock value="6+" label="Practice areas" testId="stat-practice-areas" />
+                            <StatBlock value="8" label="Practice areas" testId="stat-practice-areas" />
                             <StatBlock value="7+" label="Industries served" testId="stat-industries" />
                             <StatBlock value="100%" label="Tailored engagements" testId="stat-tailored" />
                         </div>

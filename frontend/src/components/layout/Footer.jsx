@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { Mail, MapPin, Linkedin, Facebook, ArrowUpRight, Loader2, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
 import { LOGO_SRC, SOCIAL_LINKS } from "@/config/branding";
@@ -92,6 +93,7 @@ function SubscribeForm() {
 }
 
 export default function Footer() {
+    const { t } = useTranslation();
     const visibleSocials = SOCIALS.filter((s) => !!s.url);
     return (
         <footer
@@ -231,6 +233,15 @@ export default function Footer() {
                                     className="text-white/75 hover:text-white transition-colors"
                                 >
                                     Analytics &amp; BI
+                                </Link>
+                            </li>
+                            <li>
+                                <Link
+                                    to="/services/crm-consulting"
+                                    data-testid="footer-link-crm-consulting"
+                                    className="text-white/75 hover:text-white transition-colors"
+                                >
+                                    {t("crm.title")}
                                 </Link>
                             </li>
                             <li>

@@ -25,5 +25,59 @@
   "footer": {
     "tagline": "Strategie · Technologie · Intelligenz",
     "rights": "Alle Rechte vorbehalten."
+  },
+  "services": {
+    "eightPracticesHeading": "Acht integrierte Leistungsbereiche.",
+    "eightPractices": "Acht integrierte Leistungsbereiche — für messbare operative Leistung durch Strategie, Technologie, Marketing und Daten."
+  },
+  "crm": {
+    "title": "CRM & Kundenmanagement",
+    "tagline": "Stärkere Kundenbeziehungen. Effizientere Abläufe.",
+    "summary": "Wir verbessern Kundenbeziehungen, strukturieren Vertriebsabläufe und machen Kundendaten mit praxisnaher CRM-Beratung und Implementierung für bessere Geschäftsentscheidungen nutzbar.",
+    "problems": [
+      "Kundeninformationen sind über verschiedene Systeme verteilt",
+      "Manuelle Nachfassaktionen und uneinheitliche Vertriebsprozesse",
+      "Begrenzte Transparenz über Vertriebspipeline und Kundenbindung"
+    ],
+    "outcomes": [
+      "Zentrale Kunden- und Opportunity-Daten",
+      "Strukturierte Vertriebsabläufe und zeitnahe Nachfassaktionen",
+      "Mehr Transparenz über Pipeline und Kundenbedürfnisse"
+    ],
+    "offerings": [
+      "CRM-Strategie und Plattformauswahl",
+      "CRM-Implementierung und Konfiguration",
+      "Workflows für Leads, Vertriebspipeline und Kundenservice",
+      "CRM-Automatisierung und Integration von Geschäftsanwendungen",
+      "Kundendatenmigration und Analysen",
+      "Schulung, Optimierung und individuelle CRM-Entwicklung"
+    ],
+    "industries": [
+      "KMU und wachsende Unternehmen",
+      "Einzelhandel und E-Commerce",
+      "D2C-Marken und Onlinehandel",
+      "Marketplace-Händler",
+      "Hotellerie und Gastgewerbe",
+      "Logistik und Lieferketten",
+      "Fertigungsindustrie",
+      "IT- und Technologieunternehmen"
+    ],
+    "seoTitle": "CRM-Beratung und Implementierung für KMU",
+    "seoDescription": "CRM-Beratung, Implementierung, Automatisierung und Kundenanalysen für bessere Kundenbeziehungen und strukturierte Vertriebsabläufe.",
+    "ui": {
+      "practice": "Leistungsbereich",
+      "viewPractice": "Leistungsbereich ansehen",
+      "explorePractice": "Leistungsbereich entdecken",
+      "allServices": "Alle Leistungen",
+      "service": "Leistung",
+      "problems": "Diese Herausforderungen lösen wir",
+      "offerings": "Leistungsangebot",
+      "outcomes": "Ergebnisse",
+      "discuss": "Leistung besprechen",
+      "relatedWork": "Passende Projekte",
+      "practitioners": "Ansprechpersonen für diesen Bereich",
+      "ctaTitle": "Sprechen wir über CRM & Kundenmanagement.",
+      "ctaSubtitle": "In einem kurzen Gespräch mit erfahrenen Beratern ordnen wir CRM-Beratung, Implementierung und Kundenprozesse in Ihren Geschäftskontext ein."
+    }
   }
 }
