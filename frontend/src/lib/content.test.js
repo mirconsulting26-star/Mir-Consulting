@@ -1,4 +1,10 @@
-import { CAPABILITIES, SERVICES, SERVICE_OPTIONS } from "./content";
+import {
+    CAPABILITIES,
+    INDUSTRIES,
+    INDUSTRY_HERO_IMAGES,
+    SERVICES,
+    SERVICE_OPTIONS,
+} from "./content";
 import de from "../locales/de.json";
 import en from "../locales/en.json";
 import es from "../locales/es.json";
@@ -39,4 +45,10 @@ test("CRM page copy is complete and aligned across supported languages", () => {
     expect(en.services.eightPracticesHeading).toBeTruthy();
     expect(de.services.eightPracticesHeading).toBeTruthy();
     expect(es.services.eightPracticesHeading).toBeTruthy();
+});
+
+test("every industry preview has a defined hero image", () => {
+    INDUSTRIES.forEach(({ slug }) => {
+        expect(INDUSTRY_HERO_IMAGES[slug]).toMatch(/^https:\/\//);
+    });
 });

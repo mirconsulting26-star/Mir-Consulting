@@ -3,23 +3,8 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { Section, SectionHeader } from "@/components/sections/Section";
-import { INDUSTRIES } from "@/lib/content";
+import { INDUSTRIES, INDUSTRY_HERO_IMAGES } from "@/lib/content";
 import { trackEvent } from "@/lib/analytics";
-
-const IMAGE_MAP = {
-    hospitality:
-        "https://images.unsplash.com/photo-1551918120-9739cb430c6d?auto=format&fit=crop&q=80&w=1400",
-    retail:
-        "https://images.unsplash.com/photo-1481437156560-3205f6a55735?auto=format&fit=crop&q=80&w=1400",
-    logistics:
-        "https://images.unsplash.com/photo-1557761469-f29c6e201784?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDR8MHwxfHNlYXJjaHwxfHxpbmR1c3RyaWFsJTIwbG9naXN0aWNzJTIwd2FyZWhvdXNlJTIwYWJzdHJhY3R8ZW58MHx8fHwxNzgwODQ0NTUyfDA&ixlib=rb-4.1.0&q=85",
-    manufacturing:
-        "https://images.unsplash.com/photo-1565514020179-026b92b84bb6?auto=format&fit=crop&q=80&w=1400",
-    technology:
-        "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=1400",
-    smes:
-        "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&q=80&w=1400",
-};
 
 // Bento layout — 12-column grid, 6 cards, no empty cells.
 // Row 1: 7 + 5      (big hero + tall)
@@ -35,7 +20,7 @@ const LAYOUT = [
 ];
 
 function IndustryCard({ ind, i, cfg }) {
-    const image = IMAGE_MAP[ind.slug];
+    const image = INDUSTRY_HERO_IMAGES[ind.slug];
     return (
         <motion.div
             initial={{ opacity: 0, y: 20 }}
