@@ -2,6 +2,11 @@ import React from "react";
 import { Link2, Linkedin, Facebook, MessageCircle, Check, Share2 } from "lucide-react";
 import { toast } from "sonner";
 
+const SITE_URL = (
+    process.env.REACT_APP_SITE_URL ||
+    "https://www.mirconsulting.publicvm.com"
+).replace(/\/$/, "");
+
 // X (formerly Twitter) brand glyph — lucide doesn't ship the new X logo.
 function XIcon({ className }) {
     return (
@@ -11,10 +16,14 @@ function XIcon({ className }) {
     );
 }
 
+function getCanonicalShareUrl(pathname, siteUrl = SITE_URL) {
+    return `${siteUrl.replace(/\/$/, "")}${pathname}`;
+}
+
 /**
  * Map the current detail-page path to the backend OG prerender URL so shared
- * links produce a per-item social card. Falls back to the raw page URL when the
- * path isn't a recognised content detail page.
+ * social links produce a per-item social card. The URL copied for people stays
+ * on the canonical frontend domain.
  */
 function ogShareUrl() {
     if (typeof window === "undefined") return "";
@@ -42,16 +51,19 @@ function ogShareUrl() {
  */
 export default function ShareBar({ title = "", testId = "share-bar", className = "" }) {
     const [copied, setCopied] = React.useState(false);
-    // Social crawlers don't run JS, so we share a backend prerender URL that
-    // serves per-page OG tags and redirects humans to the real SPA page. This
-    // makes each shared blog/case-study/video render its own rich preview card.
-    const url = ogShareUrl();
-    const enc = encodeURIComponent(url);
+    const canonicalUrl =
+        typeof window === "undefined"
+            ? ""
+            : getCanonicalShareUrl(window.location.pathname);
+    // Social crawlers don't run JS, so social buttons use the backend prerender
+    // URL for per-page OG tags; copying and native sharing use the canonical URL.
+    const socialUrl = ogShareUrl();
+    const enc = encodeURIComponent(socialUrl);
     const encTitle = encodeURIComponent(title);
 
     const copy = async () => {
         try {
-            await navigator.clipboard.writeText(url);
+            await navigator.clipboard.writeText(canonicalUrl);
             setCopied(true);
             toast.success("Link copied to clipboard");
             setTimeout(() => setCopied(false), 2000);
@@ -63,7 +75,7 @@ export default function ShareBar({ title = "", testId = "share-bar", className =
     const nativeShare = async () => {
         if (navigator.share) {
             try {
-                await navigator.share({ title, url });
+                await navigator.share({ title, url: canonicalUrl });
             } catch {
                 /* user dismissed — no-op */
             }
