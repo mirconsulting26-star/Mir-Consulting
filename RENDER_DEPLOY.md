@@ -107,6 +107,13 @@ Then add the frontend env vars below.
 > pointed at the API serving production data; changing the public domain also
 > requires updating `REACT_APP_SITE_URL`, backend `PUBLIC_BASE_URL`, and CORS.
 > Redeploy the frontend after changing either frontend setting.
+> For production, set `REACT_APP_SITE_URL` to
+> `https://www.mirconsulting.publicvm.com`. The sitemap build now fails if this
+> value disagrees with the host in `frontend/public/sitemap.xml`, rather than
+> publishing sitemap URLs on the wrong host. If the live canonical or sitemap
+> URLs still use `mir-consulting-front.onrender.com`, correct the Static Site
+> environment variable in Render and redeploy; the Render hostname is only a
+> testing/fallback origin.
 
 ---
 

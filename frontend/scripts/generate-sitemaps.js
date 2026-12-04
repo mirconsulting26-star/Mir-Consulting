@@ -149,11 +149,12 @@ function getStaticUrls(sitemap, siteUrl) {
             throw new Error(`Invalid static sitemap URL: ${loc}`);
         }
         if (parsed.origin !== siteUrl) {
-            console.warn(
-                `Replaced static sitemap host ${parsed.origin} with configured site URL ${siteUrl}.`
+            throw new Error(
+                `Static sitemap URL host ${parsed.origin} does not match REACT_APP_SITE_URL ${siteUrl}. ` +
+                    "Set REACT_APP_SITE_URL to https://www.mirconsulting.publicvm.com for production."
             );
         }
-        return `${siteUrl}${parsed.pathname}`;
+        return loc;
     });
 }
 
