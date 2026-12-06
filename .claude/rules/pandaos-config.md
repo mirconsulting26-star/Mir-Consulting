@@ -88,6 +88,7 @@ The following apps are authenticated and have MCP tools available. Use `ToolSear
 - **skills** (`skills`) - 5 tools
 - **customize** (`customize`) - 1 tools
 - **Slides** (`slides`) - 7 tools
+- **Git** (`git`) - 15 tools
 - **credentials** (`credentials`) - 6 tools
 - **design** (`design`) - 21 tools
 - **Automations** (`automations`) - 8 tools
